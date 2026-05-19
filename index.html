@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Actualización SG-SST - SENA</title>
+    <!-- Tailwind CSS para diseño moderno, responsive y limpio -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Biblioteca Lucide Icons para semántica visual accesible -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        :root { 
+            --sena-orange: #ff6b00; 
+            --sena-blue: #00324d; 
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc; 
+        }
+        .sena-gradient { 
+            background: linear-gradient(135deg, var(--sena-blue) 0%, #005682 100%); 
+        }
+        /* Transiciones suaves de SPA */
+        .step-content { 
+            display: none; 
+            animation: fadeIn 0.4s ease-out forwards; 
+        }
+        .step-content.active { 
+            display: block; 
+        }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(8px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        /* Contenedor de Video Responsivo (Relación de aspecto 16:9) */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: #000;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Enfoque accesible visible y claro */
+        *:focus-visible {
+            outline: 3px solid var(--sena-orange);
+            outline-offset: 3px;
+        }
+
+        /* Ocultar elementos para lectores de pantalla de manera accesible */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Canal accesible 'aria-live' para anuncios en tiempo real de tecnologías de asistencia -->
+    <div id="accessible-announcer" role="status" aria-live="polite" class="sr-only"></div>
+
+    <!-- HEADER / BARRA DE PROGRESO DE LA SESIÓN -->
+    <header class="fixed top-0 w-full sena-gradient text-white shadow-lg z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3">
+            <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/SENA_logo.svg" alt="Logo SENA" class="h-8 bg-white p-1 rounded">
+                    <h1 class="font-bold text-sm md:text-base">Actualización del SG-SST</h1>
+                </div>
+                <div class="text-right">
+                    <span id="score-display" class="font-mono text-orange-400 font-bold text-lg" aria-live="polite">Puntos: 0</span>
+                </div>
+            </div>
+            <!-- Barra de Progreso Dinámica -->
+            <div class="w-full bg-slate-700 rounded-full h-2". aria-hidden="true">
+                <div id="progress-bar" class="bg-orange-500 h-2 rounded-full transition-all duration-500" style="width: 5%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto mt-28 mb-20 px-4">
+        
+        <!-- MICRO 1: EL RETO (Duración: 5 min) -->
+        <section id="micro1" class="step-content active" role="region" aria-labelledby="title-m1">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="target" class="text-orange-500 w-8 h-8" aria-hidden="true"></i>
+                    <h2 id="title-m1" class="text-2xl font-bold text-slate-900">Micro 1: El Desafío del Día</h2>
+                </div>
+
+                <!-- Recurso de Video Solicitado -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 mb-3 text-slate-500 text-sm font-semibold uppercase tracking-wider">
+                        <i data-lucide="video" class="w-5 h-5 text-orange-500" aria-hidden="true"></i>
+                        <span>Video del Programa de Formación</span>
+                    </div>
+                    <div class="video-wrapper">
+                        <video controls poster="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1000">
+                            <source src="VIDEOS/Información de programa_ Actualización del Sistema de Gestión de seguridad y Salud en el trabajo.mp4" type="video/mp4">
+                            Tu navegador no soporta la reproducción de videos locales.
+                        </video>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-400 italic text-center">Video de contextualización obligatoria del SG-SST.</p>
+                </div>
+
+                <!-- Activador Cognitivo: Selección de Sector Económico -->
+                <div class="p-6 bg-slate-50 rounded-xl mb-6 border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-2">Paso 1: Selecciona tu Sector de Especialización</h3>
+                    <p class="text-sm text-slate-600 mb-4">El reto de seguridad se adaptará de forma inmediata al sector productivo seleccionado:</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <button onclick="selectSector('construccion')" class="sector-btn p-3 border rounded-xl text-xs font-bold hover:bg-orange-50 transition-colors bg-white">Construcción</button>
+                        <button onclick="selectSector('salud')" class="sector-btn p-3 border rounded-xl text-xs font-bold hover:bg-orange-50 transition-colors bg-white">Salud / Clínicas</button>
+                        <button onclick="selectSector('transporte')" class="sector-btn p-3 border rounded-xl text-xs font-bold hover:bg-orange-50 transition-colors bg-white">Transporte / Logística</button>
+                        <button onclick="selectSector('oficinas')" class="sector-btn p-3 border rounded-xl text-xs font-bold hover:bg-orange-50 transition-colors bg-white">Servicios / Oficinas</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Desafío Dinámica (Sustituye la IA por lógica local interactiva) -->
+                <div id="challenge-card" class="hidden p-6 bg-orange-50/50 rounded-xl border-l-4 border-orange-500 mb-6">
+                    <div class="flex items-center gap-2 mb-2 text-orange-800 font-bold">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        <span id="challenge-title">Situación Crítica</span>
+                    </div>
+                    <p id="challenge-text" class="text-slate-700 text-sm leading-relaxed"></p>
+                </div>
+
+                <div class="flex justify-end mt-8">
+                    <button id="btn-to-m2" disabled onclick="navigateTo('micro2')" class="bg-slate-300 text-slate-500 cursor-not-allowed font-bold py-3 px-8 rounded-full flex items-center gap-2 transition-all">
+                        Ir al Contenido <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 2: EL CONTENIDO (Duración: 10 min) -->
+        <section id="micro2" class="step-content" role="region" aria-labelledby="title-m2">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="book-open" class="text-blue-600 w-8 h-8" aria-hidden="true"></i>
+                    <h2 id="title-m2" class="text-2xl font-bold text-slate-900">Micro 2: Fundamentos y Evaluación Formativa</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Columna de Teoría Segmentada (Evita Sobrecarga Cognitiva) -->
+                    <div class="space-y-6">
+                        <!-- Recurso de Imagen Solicitado -->
+                        <div class="img-container">
+                            <img src="IMAGENES/unnamed.png" alt="Esquema estructural del Sistema de Gestión de Seguridad y Salud en el Trabajo" class="w-full h-auto object-cover" onerror="this.src='https://via.placeholder.com/600x400?text=Imagen+Organización+SG-SST'">
+                        </div>
+
+                        <!-- Acordeones Semánticos para Segmentación Modular -->
+                        <div class="space-y-3">
+                            <h3 class="font-bold text-slate-700 text-sm uppercase tracking-wider">Conceptos Técnicos Fundamentales</h3>
+                            
+                            <details class="group bg-slate-50 rounded-lg p-3 cursor-pointer" open>
+                                <summary class="font-bold text-slate-800 flex justify-between items-center text-sm outline-none">
+                                    <span>Decreto 1072 de 2015</span>
+                                    <span class="transition-transform group-open:rotate-180"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+                                </summary>
+                                <p class="mt-2 text-xs text-slate-600 leading-relaxed border-t pt-2">
+                                    Compila todas las normas reglamentarias del trabajo. Establece la obligación de implementar un SG-SST basado en el ciclo PHVA con la participación activa de los trabajadores.
+                                </p>
+                            </details>
+
+                            <details class="group bg-slate-50 rounded-lg p-3 cursor-pointer">
+                                <summary class="font-bold text-slate-800 flex justify-between items-center text-sm outline-none">
+                                    <span>Resolución 0312 de 2019</span>
+                                    <span class="transition-transform group-open:rotate-180"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+                                </summary>
+                                <p class="mt-2 text-xs text-slate-600 leading-relaxed border-t pt-2">
+                                    Establece los Estándares Mínimos del SG-SST para personas naturales y jurídicas. Los clasifica según el número de trabajadores y la clase de riesgo (I, II, III, IV o V) de la organización.
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Columna de Evaluación Formativa con Retroalimentación Diferida -->
+                    <div class="bg-orange-50/50 p-5 rounded-2xl border border-orange-200/60 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-1 rounded-full mb-3 uppercase tracking-wider">
+                                Evaluación Formativa Activa
+                            </span>
+                            <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                                <i data-lucide="check-square" class="w-5 h-5 text-orange-600"></i>
+                                Comprobación Rápida
+                            </h3>
+
+                            <form id="formative-evaluation-form" onsubmit="event.preventDefault();" class="space-y-4">
+                                <!-- Pregunta 1 -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                    <p class="font-bold text-xs text-slate-700 mb-2">1. ¿Qué parámetro determina la cantidad de estándares exigibles a una empresa?</p>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                                            <input type="radio" name="p1" value="incorrecto" onclick="announceSelection('p1')" class="text-orange-600 focus:ring-orange-500">
+                                            <span>Solo la ubicación geográfica</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                                            <input type="radio" name="p1" value="correcto" onclick="announceSelection('p1')" class="text-orange-600 focus:ring-orange-500">
+                                            <span>Número de trabajadores y clase de riesgo</span>
+                                        </label>
+                                    </div>
+                                    <div id="p1-live-status" role="status" class="text-[10px] text-green-700 mt-1 font-semibold hidden">Respuesta registrada</div>
+                                </div>
+
+                                <!-- Pregunta 2 -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                    <p class="font-bold text-xs text-slate-700 mb-2">2. ¿Cuál es el marco del proceso de mejora continua del SG-SST?</p>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                                            <input type="radio" name="p2" value="correcto" onclick="announceSelection('p2')" class="text-orange-600 focus:ring-orange-500">
+                                            <span>El Ciclo PHVA</span>
+                                        </label>
+                                        <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                                            <input type="radio" name="p2" value="incorrecto" onclick="announceSelection('p2')" class="text-orange-600 focus:ring-orange-500">
+                                            <span>La Inspección Semanal</span>
+                                        </label>
+                                    </div>
+                                    <div id="p2-live-status" role="status" class="text-[10px] text-green-700 mt-1 font-semibold hidden">Respuesta registrada</div>
+                                </div>
+
+                                <button type="button" onclick="submitFormativeEvaluation()" class="w-full bg-sena-blue hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-sm shadow transition-all flex items-center justify-center gap-2">
+                                    Validar Respuestas <i data-lucide="activity" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Contenedor de Retroalimentación Diferida (DUA) -->
+                        <div id="deferred-feedback-panel" class="hidden mt-4 p-4 rounded-xl border bg-white shadow-inner">
+                            <h4 class="font-bold text-xs text-slate-900 mb-2 flex items-center gap-1">
+                                <i data-lucide="info" class="w-4 h-4 text-orange-500"></i>
+                                Refuerzo Pedagógico Directo:
+                            </h4>
+                            <p id="deferred-feedback-text" class="text-xs text-slate-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-between border-t pt-4">
+                    <button onclick="navigateTo('micro1')" class="text-slate-500 hover:text-slate-800 flex items-center gap-2 font-medium text-sm">
+                        <i data-lucide="chevron-left"></i> Atrás
+                    </button>
+                    <button onclick="navigateTo('micro3')" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full flex items-center gap-2 shadow-lg text-sm">
+                        Ir a la Práctica <i data-lucide="play"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 3: LA APLICACIÓN (Duración: 10 min) -->
+        <section id="micro3" class="step-content" role="region" aria-labelledby="title-m3">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="pen-tool" class="text-purple-600 w-8 h-8" aria-hidden="true"></i>
+                    <h2 id="title-m3" class="text-2xl font-bold text-slate-900">Micro 3: Simulador del Ciclo PHVA</h2>
+                </div>
+
+                <p class="text-sm text-slate-600 mb-6">
+                    Aplica tus conocimientos vinculando cada actividad obligatoria de SST con su fase respectiva del ciclo PHVA (Planear, Hacer, Verificar, Actuar). ¡Consigue los aciertos correctos para desbloquear la fase final!
+                </p>
+
+                <!-- Tarjetas Interactivas de Selección Local (No requiere API) -->
+                <div class="space-y-4 mb-6">
+                    <!-- Tarjeta 1 -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="max-w-md">
+                            <span class="text-xs font-bold text-blue-600 uppercase">Actividad:</span>
+                            <p class="text-sm font-semibold text-slate-800">"Realizar la auditoría anual del sistema liderada por el Comité de SST."</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <select onchange="checkPhvaAnswer(this, 'verificar')" class="phva-select p-2 text-xs border rounded-lg bg-white outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Asignar Fase...</option>
+                                <option value="planear">Planear</option>
+                                <option value="hacer">Hacer</option>
+                                <option value="verificar">Verificar</option>
+                                <option value="actuar">Actuar</option>
+                            </select>
+                            <span class="status-icon flex items-center justify-center w-8 h-8 rounded-full"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="max-w-md">
+                            <span class="text-xs font-bold text-blue-600 uppercase">Actividad:</span>
+                            <p class="text-sm font-semibold text-slate-800">"Ejecutar el programa de capacitación y simulacros de evacuación."</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <select onchange="checkPhvaAnswer(this, 'hacer')" class="phva-select p-2 text-xs border rounded-lg bg-white outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Asignar Fase...</option>
+                                <option value="planear">Planear</option>
+                                <option value="hacer">Hacer</option>
+                                <option value="verificar">Verificar</option>
+                                <option value="actuar">Actuar</option>
+                            </select>
+                            <span class="status-icon flex items-center justify-center w-8 h-8 rounded-full"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="max-w-md">
+                            <span class="text-xs font-bold text-blue-600 uppercase">Actividad:</span>
+                            <p class="text-sm font-semibold text-slate-800">"Establecer la política, presupuesto y objetivos del SG-SST."</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <select onchange="checkPhvaAnswer(this, 'planear')" class="phva-select p-2 text-xs border rounded-lg bg-white outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Asignar Fase...</option>
+                                <option value="planear">Planear</option>
+                                <option value="hacer">Hacer</option>
+                                <option value="verificar">Verificar</option>
+                                <option value="actuar">Actuar</option>
+                            </select>
+                            <span class="status-icon flex items-center justify-center w-8 h-8 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="phva-feedback" class="hidden p-4 rounded-xl text-center font-bold text-sm"></div>
+
+                <div class="mt-8 flex justify-between border-t pt-4">
+                    <button onclick="navigateTo('micro2')" class="text-slate-500 hover:text-slate-800 flex items-center gap-2 font-medium">
+                        <i data-lucide="chevron-left"></i> Atrás
+                    </button>
+                    <button id="btn-to-m4" disabled onclick="navigateTo('micro4')" class="bg-slate-300 text-slate-500 cursor-not-allowed font-bold py-3 px-8 rounded-full flex items-center gap-2 transition-all">
+                        Finalizar Sesión <i data-lucide="award"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MICRO 4: GAMIFICACIÓN Y EVALUACIÓN (Duración: 5 min) -->
+        <section id="micro4" class="step-content" role="region" aria-labelledby="title-m4">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="award" class="text-green-600 w-8 h-8" aria-hidden="true"></i>
+                    <h2 id="title-m4" class="text-2xl font-bold text-slate-900">Micro 4: Evaluación y Cierre</h2>
+                </div>
+
+                <!-- Cuestionario Final -->
+                <div id="quiz-container" class="space-y-6">
+                    <div class="quiz-q p-5 bg-slate-50 rounded-xl border border-slate-200">
+                        <p class="font-semibold text-slate-800 text-base mb-4">¿Cuál es el rol principal de la ARL (Administradora de Riesgos Laborales) según el Decreto 1072?</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="qFinal" value="wrong" class="w-4 h-4 text-orange-600">
+                                <span class="text-sm">Financiar el 100% de los elementos de protección personal</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 bg-white border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="qFinal" value="correct" class="w-4 h-4 text-orange-600">
+                                <span class="text-sm">Prestar asesoría y asistencia técnica en la implementación del SG-SST</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button onclick="evaluateFinalQuiz()" class="w-full bg-sena-blue hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg">
+                        Enviar Evaluación Final
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE INSIGNIA DIGITAL (Gamificación / Reconocimiento SENA) -->
+    <div id="badge-modal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md hidden flex items-center justify-center z-[60] p-4">
+        <div class="bg-white rounded-[2rem] p-10 max-w-sm w-full text-center shadow-2xl border-t-8 border-orange-500">
+            <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                <i data-lucide="shield-check" class="text-orange-600 w-14 h-14" aria-hidden="true"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2">¡SST Champion!</h2>
+            <div id="badge-sector" class="text-xs font-black text-orange-600 uppercase mb-4 tracking-[0.2em] bg-orange-50 py-1 rounded">SECTOR: GENERAL</div>
+            <p class="text-slate-500 mb-8 text-sm">Has demostrado dominio absoluto en la actualización y estándares mínimos del SG-SST.</p>
+            <button onclick="location.reload()" class="bg-sena-blue text-white w-full py-4 rounded-xl font-bold hover:bg-slate-800 transition-all shadow-lg">Reiniciar Entrenamiento</button>
+        </div>
+    </div>
+
+    <script>
+        let totalScore = 0;
+        let selectedSectorName = "General";
+        let correctPhvaCount = 0;
+
+        // Inicialización de iconos Lucide
+        lucide.createIcons();
+
+        // NAVEGACIÓN SPA
+        function navigateTo(id) {
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            updateProgress(id);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress(id) {
+            const bar = document.getElementById('progress-bar');
+            const map = { 'micro1': 25, 'micro2': 50, 'micro3': 75, 'micro4': 100 };
+            bar.style.width = `${map[id]}%`;
+        }
+
+        function addPoints(pts) {
+            totalScore += pts;
+            const scoreEl = document.getElementById('score-display');
+            scoreEl.innerText = `Puntos: ${totalScore}`;
+            scoreEl.classList.add('animate-bounce');
+            setTimeout(() => scoreEl.classList.remove('animate-bounce'), 1000);
+        }
+
+        // ACCESIBILIDAD: Anuncio dinámico para lectores de pantalla
+        function triggerAccessibleAnnouncement(message) {
+            const announcer = document.getElementById('accessible-announcer');
+            announcer.innerText = message;
+            setTimeout(() => { announcer.innerText = ""; }, 3000);
+        }
+
+        // MICRO 1: Selección de Sector Local
+        function selectSector(sector) {
+            const card = document.getElementById('challenge-card');
+            const title = document.getElementById('challenge-title');
+            const txt = document.getElementById('challenge-text');
+            const nextBtn = document.getElementById('btn-to-m2');
+
+            card.classList.remove('hidden');
+
+            const challenges = {
+                construccion: {
+                    title: "Riesgo V: Caídas a Distinto Nivel",
+                    text: "Se ha detectado que una obra de 6 pisos no cuenta con certificación en líneas de vida ni listado de capacitación en alturas actualizado. El inspector llegará en unas horas y se expone a un cierre inmediato.",
+                    name: "Construcción"
+                },
+                salud: {
+                    title: "Riesgo III: Riesgo Biológico Extremo",
+                    text: "El personal de enfermería reporta fallos en la recolección de residuos cortopunzantes y elementos vencidos en el kit de derrames. Debes ajustar el plan de emergencias hoy mismo.",
+                    name: "Salud"
+                },
+                transporte: {
+                    title: "Riesgo IV: Accidentalidad Vial",
+                    text: "Tres vehículos de transporte pesado superaron las horas de conducción continua reglamentarias. Se requiere aplicar de forma urgente el Plan Estratégico de Seguridad Vial (PESV).",
+                    name: "Transporte"
+                },
+                oficinas: {
+                    title: "Riesgo I: Desórdenes Musculoesqueléticos",
+                    text: "El reporte de ausentismo por túnel del carpo se disparó un 40% en administración. No hay registro de las evaluaciones de puestos de trabajo ni pausas activas.",
+                    name: "Oficinas"
+                }
+            };
+
+            title.innerText = challenges[sector].title;
+            txt.innerText = challenges[sector].text;
+            selectedSectorName = challenges[sector].name;
+
+            // Desmarcar otros botones y marcar el seleccionado
+            document.querySelectorAll('.sector-btn').forEach(btn => btn.classList.replace('bg-orange-100', 'bg-white'));
+            event.target.classList.replace('bg-white', 'bg-orange-100');
+
+            // Habilitar botón de continuar
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-orange-600 text-white font-bold py-3 px-8 rounded-full flex items-center gap-2 hover:scale-105 transition-all shadow-lg";
+            
+            addPoints(15);
+            triggerAccessibleAnnouncement(`Reto del sector ${challenges[sector].name} activado. Recibes 15 puntos.`);
+        }
+
+        // MICRO 2: Autoevaluación Formativa Local
+        function announceSelection(paramName) {
+            document.getElementById(`${paramName}-live-status`).classList.remove('hidden');
+            triggerAccessibleAnnouncement("Respuesta seleccionada.");
+        }
+
+        function submitFormativeEvaluation() {
+            const p1 = document.querySelector('input[name="p1"]:checked');
+            const p2 = document.querySelector('input[name="p2"]:checked');
+
+            if (!p1 || !p2) {
+                alert("Por favor completa las dos preguntas para continuar.");
+                return;
+            }
+
+            const feedbackPanel = document.getElementById('deferred-feedback-panel');
+            const feedbackText = document.getElementById('deferred-feedback-text');
+            feedbackPanel.classList.remove('hidden');
+
+            if (p1.value === 'correcto' && p2.value === 'correcto') {
+                feedbackText.innerText = "¡Excelente! Has dominado las bases. Los Estándares de la Resolución 0312 dependen siempre del tamaño y nivel de riesgo, y el Ciclo PHVA es la estructura de mejora continua del sistema.";
+                addPoints(30);
+                triggerAccessibleAnnouncement("Respuestas correctas. Sumas 30 puntos.");
+            } else {
+                let rText = "Análisis: Revisa los conceptos técnicos. ";
+                if (p1.value !== 'correcto') rText += "Recuerda que la cantidad de estándares exigibles NO es fija; depende de tu tamaño empresarial y riesgo. ";
+                if (p2.value !== 'correcto') rText += "El ciclo base de mejora continua del SG-SST siempre es el PHVA.";
+                feedbackText.innerText = rText;
+                triggerAccessibleAnnouncement("Respuestas evaluadas. Se ha generado un plan de refuerzo conceptual.");
+            }
+        }
+
+        // MICRO 3: Simulador PHVA Local
+        function checkPhvaAnswer(select, correctFase) {
+            const container = select.parentElement;
+            const iconSpan = container.querySelector('.status-icon');
+            
+            if (select.value === correctFase) {
+                iconSpan.innerHTML = '<i data-lucide="check" class="text-green-600"></i>';
+                iconSpan.className = "status-icon flex items-center justify-center w-8 h-8 rounded-full bg-green-100";
+                select.disabled = true;
+                correctPhvaCount++;
+                addPoints(10);
+                triggerAccessibleAnnouncement("Fase correcta. +10 puntos.");
+            } else {
+                iconSpan.innerHTML = '<i data-lucide="x" class="text-red-600"></i>';
+                iconSpan.className = "status-icon flex items-center justify-center w-8 h-8 rounded-full bg-red-100";
+                triggerAccessibleAnnouncement("Fase incorrecta. Vuelve a intentarlo.");
+            }
+            lucide.createIcons();
+
+            // Desbloquear Micro 4 al tener las 3 correctas
+            if (correctPhvaCount === 3) {
+                const nextBtn = document.getElementById('btn-to-m4');
+                nextBtn.disabled = false;
+                nextBtn.className = "bg-orange-600 text-white font-bold py-3 px-8 rounded-full flex items-center gap-2 hover:scale-105 transition-all shadow-lg";
+                
+                const fBox = document.getElementById('phva-feedback');
+                fBox.classList.remove('hidden');
+                fBox.innerText = "¡Fabuloso! Has organizado las actividades prioritarias del ciclo PHVA de forma óptima.";
+                fBox.className = "p-4 bg-green-100 text-green-700 rounded-xl font-bold text-center";
+                triggerAccessibleAnnouncement("Todas las fases son correctas. Avanza al micro de evaluación.");
+            }
+        }
+
+        // MICRO 4: Evaluación Final y Modal de Insignia
+        function evaluateFinalQuiz() {
+            const q = document.querySelector('input[name="qFinal"]:checked');
+            if (!q) {
+                alert("Por favor selecciona una respuesta.");
+                return;
+            }
+
+            if (q.value === 'correct') {
+                addPoints(45);
+                showBadge();
+            } else {
+                alert("Inténtalo de nuevo. Pista: Recuerda que la ARL actúa como un ente consultor y de apoyo para la empresa.");
+            }
+        }
+
+        function showBadge() {
+            document.getElementById('badge-sector').innerText = `SECTOR: ${selectedSectorName.toUpperCase()}`;
+            document.getElementById('badge-modal').classList.remove('hidden');
+            triggerAccessibleAnnouncement("¡Felicidades! Has completado el módulo y obtenido tu insignia.");
+        }
+    </script>
+</body>
+</html>
